@@ -93,6 +93,74 @@ dialog.wide .detail-table{max-height:38vh}
 .map-switch{position:absolute;z-index:3;display:flex;top:15px;right:10px;border:1px solid #39576b;border-radius:5px;padding:2px;background:#0e293b}
 .map-switch button{padding:3px 7px;font-size:11px;color:#a4becb;border-radius:3px}.map-switch button[aria-pressed=true]{background:#305264;color:#dffff6}
 @media(max-width:900px){.map-switch{top:7px;right:7px}.map-switch button{padding:2px 6px}}
+
+/* Spatial surfaces share the existing board's scale, including on projection screens. */
+#layout-open{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:6px;background:#193e50;border:1px solid #51808c;color:#d4f7ef;font-size:13px;white-space:nowrap}
+#layout-open svg{width:16px;height:16px;stroke:#93e8df;fill:none;stroke-width:1.4}
+.spatial-ready .hero,.spatial-ready .analysis,.spatial-ready .monitor{background:none;border:0;border-radius:0;overflow:visible;height:auto;grid-template-rows:auto;gap:11px;align-items:stretch}
+.spatial-ready .hero::after{display:none}.spatial-ready #reel-progress{bottom:-3px;height:1px}
+.spatial-ready .board{height:auto}
+.spatial-slot{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;isolation:isolate}
+.spatial-panel{--lean-x:0deg;--lean-y:0deg;position:relative;min-width:0;max-width:100%;align-self:stretch;box-sizing:border-box;border-radius:10px!important;border:1px solid #375568!important;border-bottom-color:#2b485c!important;
+ background:linear-gradient(158deg,#193245 0%,#112635 54%,#102431 100%);box-shadow:inset 0 1px 0 #83b6cc26,0 3px 0 #1b3648,0 6px 10px -6px #01080e;transform-origin:center;transform:perspective(950px) rotateX(var(--lean-x)) rotateY(var(--lean-y));transition:transform .16s ease-out,box-shadow .16s,border-color .16s}
+.spatial-panel.hero-data{min-height:235px;padding:18px 20px 14px;background:radial-gradient(ellipse at 7% 0%,#254b62 0%,#17384d 55%,#132e40 100%)}
+.spatial-panel.map-block{min-height:235px;height:auto}.spatial-panel.map-block:after{border-radius:inherit}
+.spatial-panel.sales-panel{padding:17px 18px 12px;min-height:220px;background:linear-gradient(140deg,#19394e,#112b3c)}
+.spatial-panel[data-size=analytical]{min-height:215px;padding:15px 18px 12px}
+.spatial-panel[data-size=compact]{min-height:140px;padding:13px 18px 10px}
+.spatial-panel .section-head{min-width:0}.spatial-panel .section-head h2,.spatial-panel.hero-data h2,.spatial-panel.map-block h2,.spatial-panel.sales-panel h2{font-size:17px;letter-spacing:.005em;font-weight:650;margin:0;line-height:23px}
+.spatial-panel .section-head h2 span,.spatial-panel.hero-data h2 span,.spatial-panel.map-block h2 span{font-size:12px;font-weight:450;color:var(--muted);margin-left:4px}
+.spatial-panel.hero-data h2{font-size:19px}.spatial-panel.map-block h2 span{display:block;margin-left:19px}
+.spatial-panel .arrow{flex:none}
+.spatial-grip{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:21px;height:24px;border:0;margin:-1px 4px 0 -4px;padding:0;color:#81b4bc;cursor:grab;touch-action:none;border-radius:4px;user-select:none;-webkit-user-select:none}
+.spatial-grip::before{content:'';width:10px;height:14px;background:radial-gradient(circle,currentColor 1.25px,transparent 1.5px) 0 0/5px 4.7px}
+.spatial-grip:hover,.spatial-grip:focus-visible{background:#2b5260;color:#b7fff3}
+.spatial-panel h2{cursor:grab;user-select:none;-webkit-user-select:none}
+.spatial-panel.care-card{background:linear-gradient(145deg,#1b3c4e,#102738)}
+.spatial-panel .care-gauge{max-width:33%}
+.spatial-ready .spatial-slot.is-lifted{z-index:16}
+.spatial-slot.is-lifted:before{content:'原位置';display:grid;place-items:center;position:absolute;inset:0;border:1px dashed #5c8192;border-radius:10px;background:repeating-linear-gradient(-45deg,#152b3845,#152b3845 7px,#1e39462b 7px,#1e39462b 8px);color:#9bb5be;letter-spacing:.06em;font-size:13px}
+.spatial-panel.is-dragged{pointer-events:none;transition:none;will-change:transform;box-shadow:inset 0 1px 0 #c9ffef69,0 6px 0 #295568,0 24px 42px -8px #02090ebf;border-color:#83d5ce!important;z-index:10}
+.spatial-slot.is-target>.spatial-panel{transform:perspective(1000px) rotateX(4deg) scale(.965);border-color:#8ce7d3!important;box-shadow:inset 0 0 0 2px #68d7c65c,0 3px 0 #2f5968}
+.spatial-slot.is-target::after{content:'松开交换';pointer-events:none;position:absolute;right:10px;bottom:10px;z-index:2;background:#a6f0dd;color:#0a2a33;border-radius:4px;font-size:12px;font-weight:650;padding:4px 8px}
+.spatial-slot.is-moving{z-index:9}
+body.panel-dragging,body.panel-dragging *{cursor:grabbing!important;user-select:none!important}
+body.panel-dragging .hero,body.panel-dragging .analysis,body.panel-dragging .monitor{z-index:auto}
+.layout-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#layout-dialog{width:min(530px,94vw);padding:22px;border:1px solid #4d7180;background:linear-gradient(145deg,#1b3545,#10232f);overflow:auto}
+#layout-dialog h2{font-size:22px}#layout-dialog .layout-hint{color:#b4cbd2;font-size:13px;line-height:1.5;margin:12px 0}
+.layout-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.layout-choice{display:flex;justify-content:space-between;align-items:center;min-height:39px;padding:7px 12px;text-align:left;font-size:14px;border:1px solid #395563;background:#16303f;border-radius:6px}
+.layout-choice:hover,.layout-choice:focus-visible{border-color:#83bcb8;background:#224351}
+.layout-choice[aria-pressed=true]{border-color:#7ae0ce;background:#234b55}.layout-choice:after{content:'↔';color:#87b4bd}
+.layout-choice[aria-pressed=true]:after{content:'已选';font-size:11px;color:#a4eee0}
+#layout-dialog .layout-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:17px;padding-top:13px;border-top:1px solid #345260;font-size:13px}
+.layout-foot label{display:flex;align-items:center;gap:7px}.layout-foot input{width:16px;height:16px;accent-color:#7de4d1}
+#layout-reset{padding:5px 8px;border-radius:4px;color:#b9d5df}#layout-reset:disabled{opacity:.45;cursor:default}
+@container(max-width:425px){
+ .spatial-panel .section-head h2 span{font-size:11px}
+ .spatial-panel.hero-data h2 span{font-size:11px}
+ .spatial-panel.hero-data .member-link{position:static;display:inline-block;margin:0 0 5px 3px;font-size:11px}
+ .spatial-panel.hero-data .member-en{display:block;font-size:12px;margin:0;line-height:16px}
+ .spatial-panel.hero-data .member{height:87px}.spatial-panel.hero-data .member strong{font-size:86px}
+ .spatial-panel.hero-data .metric-name{font-size:12px;white-space:normal}.spatial-panel.hero-data .metric-name small{display:block;margin:0}
+ .spatial-panel .chart-meta{flex-wrap:wrap;gap:3px}.spatial-panel .legend{gap:7px}.spatial-panel.revenue .plot{height:118px}
+}
+@media(min-width:901px){.spatial-ready .hero{grid-template-columns:36fr 38fr 25fr}.spatial-ready .hero,.spatial-ready .analysis,.spatial-ready .monitor{position:relative}
+.spatial-panel.hero-data .member-link{right:13px}.spatial-panel.map-block h2{left:11px}
+}
+@media(max-width:900px){
+ #layout-open{height:30px;padding:0 8px;font-size:12px}
+ .spatial-ready .hero{grid-template-columns:minmax(0,1fr)}
+ .spatial-ready .analysis,.spatial-ready .monitor{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+ .spatial-panel.hero-data{padding:16px;min-height:220px}.spatial-panel.map-block{min-height:212px}
+ .spatial-panel.sales-panel{min-height:193px}.spatial-grip{width:28px;height:30px;margin-right:1px}
+ .spatial-panel .section-head h2 span{white-space:normal}.spatial-slot.is-target::after{bottom:4px}
+}
+@media(prefers-reduced-motion:reduce){.spatial-panel,.spatial-slot.is-target>.spatial-panel{transition:none;transform:none}.spatial-panel.is-dragged{box-shadow:0 3px 10px #07101999}}
+.spatial-grip{position:relative;z-index:3}.spatial-panel .member>*{pointer-events:none}
+#drag-cue{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:10001;pointer-events:none;background:#102e3ef5;border:1px solid #71b8b3;color:#d2fff4;border-radius:7px;box-shadow:0 8px 24px #030b1694;padding:7px 14px;font-size:13px;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -100,7 +168,7 @@ dialog.wide .detail-table{max-height:38vh}
 <header>
   <div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#86E5E2"/><path d="M8 22h6l3-9 5 16 3-10 2 3h5" stroke="#0b2934" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>家家健康</b><span>Family Health</span></div></div>
   <div class="head-title"><h1>S2B2C 国际平台数字驾驶舱</h1><p>International Platform · Executive Dashboard</p></div>
-  <div class="tools"><div class="reel-controls"><strong id="tour-state">自动巡播</strong><button id="tour-toggle" type="button">Ⅱ  暂停</button><button id="tour-next" type="button" aria-label="下一站，暂停巡播" title="下一站">›</button></div>
+  <div class="tools"><button id="layout-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 7 8-4 8 4-8 4zM2 10l8 4 8-4M2 13l8 4 8-4"/></svg>3D 换位</button><div class="reel-controls"><strong id="tour-state">自动巡播</strong><button id="tour-toggle" type="button">Ⅱ  暂停</button><button id="tour-next" type="button" aria-label="下一站，暂停巡播" title="下一站">›</button></div>
   <div class="select-wrap"><span class="icon" data-icon="calendar"></span><select id="period" aria-label="时间范围 Reporting period"></select></div>
   <div class="select-wrap"><span class="icon" data-icon="globe"></span><select id="market" aria-label="区域筛选 Market"></select></div>
   <button id="report" class="report" title="生成经营简报 Generate brief"><span class="icon" data-icon="report"></span>经营简报</button></div>
@@ -137,6 +205,8 @@ dialog.wide .detail-table{max-height:38vh}
 <footer><span><i></i>130 万+来自需求材料，经营与随访数字均为模拟。 <small>Operating figures are illustrative.</small></span><span class="foot-tools"><button data-detail="supply">供应链明细 ↗</button><span id="foot-scope"></span></span></footer>
 </main></div>
 
+<span class="layout-live" id="layout-live" role="status"></span>
+<dialog id="layout-dialog" aria-labelledby="layout-title" aria-describedby="layout-hint"><div class="dialog-head"><div><h2 id="layout-title">板块换位</h2><p>3D workspace</p></div><button id="layout-close" class="close" aria-label="关闭布局面板">×</button></div><p id="layout-hint" class="layout-hint"></p><div class="layout-choices" id="layout-choices"></div><div class="layout-foot"><label><input type="checkbox" id="layout-auto">随巡播自动换位</label><button id="layout-reset" type="button">恢复默认顺序</button></div></dialog>
 <dialog id="detail-dialog"><div class="dialog-head"><div><div class="scope-info" id="detail-scope"></div><h2 id="detail-title"></h2><p id="detail-en"></p></div><button class="close" id="close" aria-label="关闭 Close">×</button></div><div class="topic-tabs" id="topic-tabs" aria-label="专题视图"></div><div class="area-control" id="area-control" hidden><label for="topic-area" id="area-label"></label><select id="topic-area"></select></div><p class="detail-intro" id="detail-intro"></p><div id="detail-chart"></div><div class="detail-table"><table><thead><tr id="detail-columns"></tr></thead><tbody id="detail-rows"></tbody></table></div><div class="dialog-foot"><span>演示视图 · Demo</span><button id="export"><span class="icon" data-icon="download"></span>导出当前明细 CSV</button></div></dialog>
 <script>'use strict';
 const $ = selector => document.querySelector(selector);
@@ -543,15 +613,17 @@ $('#period').addEventListener('change',()=>{stopReplay();resetReplay();chooseSce
 function resizeBoard(){
  const box=$('.viewport'), board=$('.board');
  if(window.innerWidth<=900){box.removeAttribute('style');board.removeAttribute('style');return}
- const scale=Math.min(window.innerWidth/1600,window.innerHeight/900);
+ const contentHeight=board.offsetHeight||900;
+ const scale=Math.min(window.innerWidth/1600,window.innerHeight/contentHeight);
  const usableScale=Math.max(Math.min(window.innerWidth/1600,.67),scale);
- box.style.width=1600*usableScale+'px';box.style.height=900*usableScale+'px';board.style.transform='scale('+usableScale+')';
+ box.style.width=1600*usableScale+'px';box.style.height=contentHeight*usableScale+'px';board.style.transform='scale('+usableScale+')';
 }
 // The replay is local. Each cycle starts from the selected period's baseline.
 const sceneOrder=['all','xs','th','vn','hk','my','sg','id'];
 const sceneLength=6000;
 const beatTimes=[1200,3150,4550];
 const noMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let layoutBusy=false;
 const replay={
   playing:!noMotion.matches,sceneTime:0,elapsed:0,beat:0,previousFrame:null,
   sales:new Map(),callbacks:Array(7).fill(0),history:[],lastSecond:-1,frame:0
@@ -612,7 +684,7 @@ function syncControls() {
   $('#tour-toggle').setAttribute('aria-label',replay.playing?'暂停自动巡播':'继续自动巡播');
   $('#tour-toggle').textContent=replay.playing?'Ⅱ  暂停':'▶  继续';
   $('#tour-state').textContent=replay.playing?'自动巡播':'已暂停';
-  document.body.classList.toggle('reel-paused',!replay.playing||document.hidden||dialog.open);
+  document.body.classList.toggle('reel-paused',!replay.playing||document.hidden||dialog.open||layoutBusy);
 }
 function stopReplay() {
   replay.playing=false;replay.previousFrame=null;cancelAnimationFrame(replay.frame);syncControls();
@@ -678,9 +750,10 @@ function forwardScene() {
   const next=(sceneOrder.indexOf(model.m.id)+1)%sceneOrder.length;
   if(next===0)resetReplay();
   chooseScene(sceneOrder[next],false);
+  if(replay.playing)window.dispatchEvent(new Event("family-health:tour-step"));
 }
 function frame(now) {
-  if(!replay.playing||document.hidden||dialog.open){replay.previousFrame=null;return;}
+  if(!replay.playing||document.hidden||dialog.open||layoutBusy){replay.previousFrame=null;return;}
   const delta=replay.previousFrame===null?0:Math.min(180,Math.max(0,now-replay.previousFrame));
   replay.previousFrame=now;replay.sceneTime+=delta;replay.elapsed+=delta;
   while(replay.beat<beatTimes.length&&replay.sceneTime>=beatTimes[replay.beat])replayEvent(replay.beat++);
@@ -689,7 +762,7 @@ function frame(now) {
 }
 function scheduleFrame() {
   cancelAnimationFrame(replay.frame);
-  if(replay.playing&&!document.hidden&&!dialog.open)replay.frame=requestAnimationFrame(frame);
+  if(replay.playing&&!document.hidden&&!dialog.open&&!layoutBusy)replay.frame=requestAnimationFrame(frame);
 }
 const ns='http://www.w3.org/2000/svg';
 function svgPart(tag,attrs,parent) {
@@ -843,5 +916,288 @@ $('#view-flat').addEventListener('click',()=>setView(false));
 if(gc)new ResizeObserver(()=>{resizeGlobe();drawGlobe(true)}).observe(globeCanvas);
 
 render();resizeBoard();setView(true);paintScene();syncControls();scheduleFrame();window.addEventListener('resize',resizeBoard);
+</script>
+<script>
+(() => {
+  const catalog = [
+    ['members', '平台累计会员', '.hero-data', 'lead'],
+    ['network', '亚太站点', '.map-block', 'lead'],
+    ['sales', '零售平台销售', '.sales-panel', 'lead'],
+    ['revenue', '业务营收趋势', '.revenue', 'analytical'],
+    ['conversion', 'S2B2C 转化', '#funnel', 'analytical'],
+    ['outreach', '脑卒中随访', '.care-card', 'analytical'],
+    ['procurement', '采购监管', '#supply', 'compact'],
+    ['ai', 'AI 服务', '#ai', 'compact'],
+    ['channels', '渠道业绩', '#channels', 'compact'],
+    ['risk', '风险监测', '#risk', 'compact']
+  ];
+  const key = 'familyhealth.spatial-layout.v1';
+  const ids = catalog.map(([id]) => id);
+  const labels = new Map(catalog.map(([id, name]) => [id, name]));
+  const panels = new Map();
+  const slots = [];
+  const animations = new Map();
+  const picker = $('#layout-dialog');
+  const choices = $('#layout-choices');
+  const preference = $('#layout-auto');
+  const reset = $('#layout-reset');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let automatic = !reduced.matches && innerWidth > 900;
+  let source = null, drag = null, flyStep = 0, scrollingFrame = 0, hoverPanel = null;
+  const cue=document.createElement('div');cue.id='drag-cue';cue.hidden=true;cue.setAttribute('aria-hidden','true');document.body.appendChild(cue);
+  let opener = null, suppressClickUntil = 0, lastInteraction = -Infinity;
+
+  function hold(value) {
+    layoutBusy = value;
+    replay.previousFrame = null;
+    syncControls();
+    scheduleFrame();
+  }
+  function currentOrder() {
+    return slots.map(slot => slot.firstElementChild.dataset.panel);
+  }
+  function storeLayout() {
+    try { localStorage.setItem(key, JSON.stringify({order:currentOrder(), automatic})); }
+    catch { /* Layout still works for this visit when storage is unavailable. */ }
+  }
+  function isValid(order) {
+    return Array.isArray(order) && order.length === ids.length &&
+      new Set(order).size === ids.length && order.every(id => panels.has(id));
+  }
+  function place(order) {
+    order.forEach((id, i) => {
+      const panel = panels.get(id);
+      if (panel.parentNode !== slots[i]) slots[i].appendChild(panel);
+    });
+  }
+  function announce(message) { $('#layout-live').textContent = message; }
+  function clearHover() {
+    if (!hoverPanel) return;
+    hoverPanel.style.removeProperty('--lean-x');
+    hoverPanel.style.removeProperty('--lean-y');
+    hoverPanel = null;
+  }
+  function cancelFlights() {
+    for (const a of animations.values()) a.cancel();
+    animations.clear();
+    for (const slot of slots) slot.classList.remove('is-moving');
+  }
+  function rects() {
+    return new Map([...panels].map(([id, panel]) => [id, panel.getBoundingClientRect()]));
+  }
+  function animateLayout(before) {
+    resizeBoard();
+    if (reduced.matches) return;
+    const scale = $('.board').getBoundingClientRect().width / $('.board').offsetWidth;
+    for (const [id, panel] of panels) {
+      const a = before.get(id), b = panel.getBoundingClientRect();
+      if (!b.width || !b.height) continue;
+      const x = (a.left-b.left)/scale, y = (a.top-b.top)/scale;
+      const sx = a.width/b.width, sy = a.height/b.height;
+      if (Math.abs(x)+Math.abs(y)<1 && Math.abs(sx-1)+Math.abs(sy-1)<.01) continue;
+      const slot = panel.parentElement;
+      slot.classList.add('is-moving');
+      const tilt = (x>0 || (x===0 && y>0)) ? -8 : 8;
+      const animation = panel.animate([
+        {transform:'translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'},
+        {offset:.42, transform:'translate('+x*.52+'px,'+(y*.52-10)+'px) perspective(1100px) translateZ(35px) rotateY('+tilt+'deg) rotateX(3deg) scale('+(1+(sx-1)*.52)+','+(1+(sy-1)*.52)+')',boxShadow:'0 14px 28px #020b13b8'},
+        {transform:'translate(0,0) perspective(1100px) rotateY(0) scale(1)'}
+      ],{duration:620,easing:'cubic-bezier(.23,.78,.28,1)',fill:'none'});
+      animations.set(id, animation);
+      const finish = () => {
+        if (animations.get(id) === animation) {
+          animations.delete(id);
+          slot.classList.remove('is-moving');
+        }
+      };
+      animation.onfinish = finish; animation.oncancel = finish;
+    }
+  }
+  function swap(a, b, manual, before) {
+    if (!a || !b || a === b) return;
+    clearHover();
+    const positions = before || rects();
+    cancelFlights();
+    const first = panels.get(a), second = panels.get(b);
+    const slotA = first.parentElement, slotB = second.parentElement;
+    slotA.appendChild(second); slotB.appendChild(first);
+    animateLayout(positions);
+    if (manual) {
+      automatic = false;preference.checked = false;storeLayout();
+      announce(labels.get(a)+'与'+labels.get(b)+'已交换位置。');
+    }
+  }
+  function chooserState() {
+    $('#layout-hint').textContent = source
+      ? '已选「'+labels.get(source)+'」，请选择要与它交换位置的板块。'
+      : '选择两个板块交换位置，也可以直接拖动大屏上的六点手柄。';
+    for (const btn of choices.children) btn.setAttribute('aria-pressed',btn.dataset.choice===source);
+    reset.disabled = currentOrder().every((id,i)=>id===ids[i]);
+    preference.checked = automatic;
+  }
+  function openChooser(id, trigger) {
+    if (drag || picker.open) return;
+    lastInteraction=performance.now();
+    clearHover();cancelFlights();
+    source=id;opener=trigger;
+    chooserState();hold(true);picker.showModal();
+    const first = source ? choices.querySelector('button[aria-pressed="false"]') : choices.firstElementChild;
+    first.focus({preventScroll:true});
+  }
+  catalog.forEach(([id, name, selector, size]) => {
+    const found=$(selector);
+    const panel=found.matches('article,.hero-data,.map-block,.sales-panel') ? found : found.closest('article');
+    const slot=document.createElement('div');
+    slot.className='spatial-slot';
+    slot.dataset.slot=String(slots.length);
+    panel.before(slot);slot.appendChild(panel);slots.push(slot);
+    panel.dataset.panel=id;panel.dataset.size=size;panel.classList.add('spatial-panel');
+    panels.set(id,panel);
+    const grip=document.createElement('button');
+    grip.type='button';grip.className='spatial-grip';
+    grip.title='拖动换位 · '+name;
+    grip.setAttribute('aria-label','移动板块：'+name);
+    panel.querySelector('h2').prepend(grip);
+    grip.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      if (e.detail===0 || performance.now() >= suppressClickUntil) openChooser(id,grip);
+    });
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='layout-choice';btn.dataset.choice=id;btn.textContent=name;
+    choices.appendChild(btn);
+  });
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    if(saved && isValid(saved.order)) {
+      place(saved.order);automatic=saved.automatic===true && !reduced.matches;
+    }
+  } catch { /* Corrupt or unavailable preferences use the default order. */ }
+  document.body.classList.add('spatial-ready');resizeBoard();
+  $('#layout-open').addEventListener('click',e=>openChooser(null,e.currentTarget));
+  $('#layout-close').addEventListener('click',()=>picker.close());
+  picker.addEventListener('click',e=>{
+    if(e.target!==picker)return;
+    const r=picker.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close();
+  });
+  picker.addEventListener('close',()=>{
+    hold(false);source=null;
+    if(opener?.isConnected)opener.focus({preventScroll:true});
+    opener=null;
+  });
+  choices.addEventListener('click',e=>{
+    const btn=e.target.closest('[data-choice]');
+    if(!btn)return;
+    const id=btn.dataset.choice;
+    if(!source || source===id){source=source===id?null:id;chooserState();return;}
+    const from=source;picker.close();swap(from,id,true);
+  });
+  preference.addEventListener('change',()=>{automatic=preference.checked;storeLayout();});
+  reset.addEventListener('click',()=>{
+    const before=rects();cancelFlights();picker.close();
+    place(ids);automatic=false;preference.checked=false;storeLayout();animateLayout(before);
+    announce('已恢复默认板块顺序。');
+  });
+
+  function boardScale() { return $('.board').getBoundingClientRect().width / $('.board').offsetWidth; }
+  function updateDrag() {
+    if(!drag?.started)return;
+    const {panel,slot,x,y,offsetX,offsetY,scale}=drag;
+    const r=slot.getBoundingClientRect();
+    const clip=$('.viewport').getBoundingClientRect();
+    const left=Math.max(clip.left+4,Math.min(clip.right-r.width-4,x-offsetX));
+    const top=Math.max(4,Math.min(innerHeight-r.height-6,y-offsetY));
+    const dx=(left-r.left)/scale,dy=(top-r.top)/scale;
+    const roll=reduced.matches?0:Math.max(-13,Math.min(13,dx*.055));
+    const pitch=reduced.matches?0:Math.max(-8,Math.min(9,-dy*.045+2));
+    panel.style.transform='translate('+dx+'px,'+dy+'px) perspective(1000px) rotateX('+pitch+'deg) rotateY('+roll+'deg) scale('+(reduced.matches?1:1.035)+')';
+    const target=document.elementsFromPoint(x,y).map(el=>el.closest('.spatial-slot')).find(s=>s && s!==slot);
+    if(drag.target!==target){
+      drag.target?.classList.remove('is-target');target?.classList.add('is-target');drag.target=target;
+      cue.textContent=target?labels.get(panel.dataset.panel)+'  ⇄  '+labels.get(target.firstElementChild.dataset.panel):'移动「'+labels.get(panel.dataset.panel)+'」';
+    }
+  }
+  function edgeScroll() {
+    if(!drag?.started)return;
+    const boundary=55;
+    const dir=drag.y<boundary?drag.y-boundary:drag.y>innerHeight-boundary?drag.y-innerHeight+boundary:0;
+    if(dir && document.documentElement.scrollHeight>innerHeight){
+      window.scrollBy({top:Math.sign(dir)*Math.min(15,Math.abs(dir)*.3),behavior:'instant'});
+      updateDrag();
+    }
+    scrollingFrame=requestAnimationFrame(edgeScroll);
+  }
+  function endDrag(commit) {
+    if(!drag)return;
+    const d=drag;drag=null;cancelAnimationFrame(scrollingFrame);
+    if(!d.started)return;
+    cue.hidden=true;
+    const before=rects();
+    d.panel.style.removeProperty('transform');
+    d.panel.classList.remove('is-dragged');d.slot.classList.remove('is-lifted');
+    d.target?.classList.remove('is-target');document.body.classList.remove('panel-dragging');
+    if(document.documentElement.hasPointerCapture(d.pointer))document.documentElement.releasePointerCapture(d.pointer);
+    suppressClickUntil=performance.now()+350;
+    if(commit && d.target)swap(d.panel.dataset.panel,d.target.firstElementChild.dataset.panel,true,before);
+    else animateLayout(before);
+    lastInteraction=performance.now();hold(false);
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(!drag)suppressClickUntil=0;
+    if(!e.isPrimary||e.button!==0||drag||picker.open||dialog.open)return;
+    const grip=e.target.closest('.spatial-grip');
+    const surface=e.pointerType==='mouse' && !e.target.closest('button,a,select,input,textarea,canvas,svg,[contenteditable]') && e.target.closest('.spatial-panel');
+    if(!grip && !surface)return;
+    const panel=(grip||surface).closest('.spatial-panel');
+    if(!panel)return;
+    lastInteraction=performance.now();clearHover();cancelFlights();
+    const slot=panel.parentElement,r=slot.getBoundingClientRect();
+    drag={panel,slot,pointer:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,
+      offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,scale:boardScale(),started:false,target:null};
+  });
+  document.addEventListener('pointermove',e=>{
+    if(drag && e.pointerId===drag.pointer){
+      drag.x=e.clientX;drag.y=e.clientY;
+      if(!drag.started){
+        if(Math.hypot(drag.x-drag.startX,drag.y-drag.startY)<6)return;
+        drag.started=true;hold(true);cue.hidden=false;cue.textContent='移动「'+labels.get(drag.panel.dataset.panel)+'」';
+        document.documentElement.setPointerCapture(e.pointerId);
+        drag.panel.classList.add('is-dragged');drag.slot.classList.add('is-lifted');
+        document.body.classList.add('panel-dragging');scrollingFrame=requestAnimationFrame(edgeScroll);
+      }
+      e.preventDefault();updateDrag();return;
+    }
+    if(!finePointer.matches||reduced.matches||picker.open||dialog.open)return;
+    const panel=e.target.closest('.spatial-panel');
+    if(panel!==hoverPanel)clearHover();
+    if(!panel || panel.classList.contains('map-block') || animations.has(panel.dataset.panel))return;
+    hoverPanel=panel;
+    const r=panel.parentElement.getBoundingClientRect();
+    panel.style.setProperty('--lean-x',(1-2*(e.clientY-r.top)/r.height)*1.7+'deg');
+    panel.style.setProperty('--lean-y',(2*(e.clientX-r.left)/r.width-1)*2.4+'deg');
+  },{passive:false});
+  document.addEventListener('pointerup',e=>{if(drag?.pointer===e.pointerId){if(drag.started){drag.x=e.clientX;drag.y=e.clientY;updateDrag()}endDrag(true)}});
+  document.addEventListener('pointercancel',e=>{if(drag?.pointer===e.pointerId)endDrag(false)});
+  document.addEventListener('lostpointercapture',e=>{if(drag?.started&&drag.pointer===e.pointerId&&e.target===document.documentElement)endDrag(false)});
+  document.addEventListener('click',e=>{
+    if(e.detail!==0 && performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag){e.preventDefault();endDrag(false)}});
+  window.addEventListener('blur',()=>{endDrag(false);clearHover()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)endDrag(false)});
+  document.documentElement.addEventListener('pointerleave',clearHover);
+  window.addEventListener('resize',()=>{endDrag(false);clearHover()});
+  reduced.addEventListener('change',e=>{if(e.matches){automatic=false;cancelFlights();clearHover()}});
+  const pairs=[[3,5],[6,8],[1,2],[4,5],[7,9],[0,1]];
+  window.addEventListener('family-health:tour-step',()=>{
+    if(!automatic||!replay.playing||drag||picker.open||dialog.open||document.hidden||reduced.matches||performance.now()-lastInteraction<2000)return;
+    const pair=pairs[flyStep++%pairs.length];
+    const targets=pair.map(i=>slots[i].firstElementChild);
+    if(targets.some(p=>p.contains(document.activeElement)||p===hoverPanel))return;
+    swap(targets[0].dataset.panel,targets[1].dataset.panel,false);
+  });
+})();
+
 </script>
 </body></html>
