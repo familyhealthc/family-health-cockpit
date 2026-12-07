@@ -94,81 +94,85 @@ dialog.wide .detail-table{max-height:38vh}
 .map-switch button{padding:3px 7px;font-size:11px;color:#a4becb;border-radius:3px}.map-switch button[aria-pressed=true]{background:#305264;color:#dffff6}
 @media(max-width:900px){.map-switch{top:7px;right:7px}.map-switch button{padding:2px 6px}}
 
-/* Spatial surfaces share the existing board's scale, including on projection screens. */
-#layout-open{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:6px;background:#193e50;border:1px solid #51808c;color:#d4f7ef;font-size:13px;white-space:nowrap}
-#layout-open svg{width:16px;height:16px;stroke:#93e8df;fill:none;stroke-width:1.4}
-.spatial-ready .hero,.spatial-ready .analysis,.spatial-ready .monitor{background:none;border:0;border-radius:0;overflow:visible;height:auto;grid-template-rows:auto;gap:11px;align-items:stretch}
-.spatial-ready .hero::after{display:none}.spatial-ready #reel-progress{bottom:-3px;height:1px}
-.spatial-ready .board{height:auto}
-.spatial-slot{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);container-type:inline-size;isolation:isolate}
-.spatial-panel{--lean-x:0deg;--lean-y:0deg;position:relative;min-width:0;max-width:100%;align-self:stretch;box-sizing:border-box;border-radius:10px!important;border:1px solid #375568!important;border-bottom-color:#2b485c!important;
- background:linear-gradient(158deg,#193245 0%,#112635 54%,#102431 100%);box-shadow:inset 0 1px 0 #83b6cc26,0 3px 0 #1b3648,0 6px 10px -6px #01080e;transform-origin:center;transform:perspective(950px) rotateX(var(--lean-x)) rotateY(var(--lean-y));transition:transform .16s ease-out,box-shadow .16s,border-color .16s}
-.spatial-panel.hero-data{min-height:235px;padding:18px 20px 14px;background:radial-gradient(ellipse at 7% 0%,#254b62 0%,#17384d 55%,#132e40 100%)}
-.spatial-panel.map-block{min-height:235px;height:auto}.spatial-panel.map-block:after{border-radius:inherit}
-.spatial-panel.sales-panel{padding:17px 18px 12px;min-height:220px;background:linear-gradient(140deg,#19394e,#112b3c)}
-.spatial-panel[data-size=analytical]{min-height:215px;padding:15px 18px 12px}
-.spatial-panel[data-size=compact]{min-height:140px;padding:13px 18px 10px}
-.spatial-panel .section-head{min-width:0}.spatial-panel .section-head h2,.spatial-panel.hero-data h2,.spatial-panel.map-block h2,.spatial-panel.sales-panel h2{font-size:17px;letter-spacing:.005em;font-weight:650;margin:0;line-height:23px}
-.spatial-panel .section-head h2 span,.spatial-panel.hero-data h2 span,.spatial-panel.map-block h2 span{font-size:12px;font-weight:450;color:var(--muted);margin-left:4px}
-.spatial-panel.hero-data h2{font-size:19px}.spatial-panel.map-block h2 span{display:block;margin-left:19px}
-.spatial-panel .arrow{flex:none}
-.spatial-grip{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:21px;height:24px;border:0;margin:-1px 4px 0 -4px;padding:0;color:#81b4bc;cursor:grab;touch-action:none;border-radius:4px;user-select:none;-webkit-user-select:none}
-.spatial-grip::before{content:'';width:10px;height:14px;background:radial-gradient(circle,currentColor 1.25px,transparent 1.5px) 0 0/5px 4.7px}
-.spatial-grip:hover,.spatial-grip:focus-visible{background:#2b5260;color:#b7fff3}
-.spatial-panel h2{cursor:grab;user-select:none;-webkit-user-select:none}
-.spatial-panel.care-card{background:linear-gradient(145deg,#1b3c4e,#102738)}
-.spatial-panel .care-gauge{max-width:33%}
-.spatial-ready .spatial-slot.is-lifted{z-index:16}
-.spatial-slot.is-lifted:before{content:'原位置';display:grid;place-items:center;position:absolute;inset:0;border:1px dashed #5c8192;border-radius:10px;background:repeating-linear-gradient(-45deg,#152b3845,#152b3845 7px,#1e39462b 7px,#1e39462b 8px);color:#9bb5be;letter-spacing:.06em;font-size:13px}
-.spatial-panel.is-dragged{pointer-events:none;transition:none;will-change:transform;box-shadow:inset 0 1px 0 #c9ffef69,0 6px 0 #295568,0 24px 42px -8px #02090ebf;border-color:#83d5ce!important;z-index:10}
-.spatial-slot.is-target>.spatial-panel{transform:perspective(1000px) rotateX(4deg) scale(.965);border-color:#8ce7d3!important;box-shadow:inset 0 0 0 2px #68d7c65c,0 3px 0 #2f5968}
-.spatial-slot.is-target::after{content:'松开交换';pointer-events:none;position:absolute;right:10px;bottom:10px;z-index:2;background:#a6f0dd;color:#0a2a33;border-radius:4px;font-size:12px;font-weight:650;padding:4px 8px}
-.spatial-slot.is-moving{z-index:9}
-body.panel-dragging,body.panel-dragging *{cursor:grabbing!important;user-select:none!important}
-body.panel-dragging .hero,body.panel-dragging .analysis,body.panel-dragging .monitor{z-index:auto}
-.layout-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#layout-dialog{width:min(530px,94vw);padding:22px;border:1px solid #4d7180;background:linear-gradient(145deg,#1b3545,#10232f);overflow:auto}
-#layout-dialog h2{font-size:22px}#layout-dialog .layout-hint{color:#b4cbd2;font-size:13px;line-height:1.5;margin:12px 0}
-.layout-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.layout-choice{display:flex;justify-content:space-between;align-items:center;min-height:39px;padding:7px 12px;text-align:left;font-size:14px;border:1px solid #395563;background:#16303f;border-radius:6px}
-.layout-choice:hover,.layout-choice:focus-visible{border-color:#83bcb8;background:#224351}
-.layout-choice[aria-pressed=true]{border-color:#7ae0ce;background:#234b55}.layout-choice:after{content:'↔';color:#87b4bd}
-.layout-choice[aria-pressed=true]:after{content:'已选';font-size:11px;color:#a4eee0}
-#layout-dialog .layout-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:17px;padding-top:13px;border-top:1px solid #345260;font-size:13px}
-.layout-foot label{display:flex;align-items:center;gap:7px}.layout-foot input{width:16px;height:16px;accent-color:#7de4d1}
-#layout-reset{padding:5px 8px;border-radius:4px;color:#b9d5df}#layout-reset:disabled{opacity:.45;cursor:default}
-@container(max-width:425px){
- .spatial-panel .section-head h2 span{font-size:11px}
- .spatial-panel.hero-data h2 span{font-size:11px}
- .spatial-panel.hero-data .member-link{position:static;display:inline-block;margin:0 0 5px 3px;font-size:11px}
- .spatial-panel.hero-data .member-en{display:block;font-size:12px;margin:0;line-height:16px}
- .spatial-panel.hero-data .member{height:87px}.spatial-panel.hero-data .member strong{font-size:86px}
- .spatial-panel.hero-data .metric-name{font-size:12px;white-space:normal}.spatial-panel.hero-data .metric-name small{display:block;margin:0}
- .spatial-panel .chart-meta{flex-wrap:wrap;gap:3px}.spatial-panel .legend{gap:7px}.spatial-panel.revenue .plot{height:118px}
-}
-@media(min-width:901px){.spatial-ready .hero{grid-template-columns:36fr 38fr 25fr}.spatial-ready .hero,.spatial-ready .analysis,.spatial-ready .monitor{position:relative}
-.spatial-panel.hero-data .member-link{right:13px}.spatial-panel.map-block h2{left:11px}
-}
+/* A common vanishing point lets neighbouring business dashboards sit behind the active face. */
+#workspace-switch{display:inline-flex;flex:none;gap:2px;padding:3px;border:1px solid #365262;border-radius:7px;background:#102330}
+#workspace-switch button{padding:5px 10px;font-size:12px;white-space:nowrap;border-radius:4px;color:#a9bfca}
+#workspace-switch button[aria-pressed=true]{background:#2b4858;color:#e2f5f1}
+#business-deck{position:relative;display:flex;flex-direction:column;isolation:isolate;margin-top:12px;height:416px;overflow:hidden;border:1px solid #315062;border-radius:13px;background:radial-gradient(ellipse at 50% 80%,#233f4a 0%,#102737 44%,#0e1e2d 83%);color:#e7f4f2}
+body[data-workspace="business"] .analysis,body[data-workspace="business"] .monitor,body[data-workspace="business"] #business-nav,body[data-workspace="overview"] #business-deck{display:none}
+.deck-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:16px 23px 5px}
+.deck-title,.deck-tools{display:flex;align-items:center;gap:10px}
+.deck-title h2{font-size:20px;line-height:1.3;font-weight:650}.deck-title span{color:#9cb5c4;font-size:13px}
+.deck-gesture{color:#b3cbd1;font-size:12px;margin-right:9px}
+.deck-tools button{border:1px solid #405b6b;border-radius:50%;width:31px;height:31px;background:#182f3e;color:#ccece8;font:24px/24px var(--num)}
+.deck-tools button:hover,.deck-tools button:focus-visible{border-color:#89cfc7;background:#234656}
+#deck-counter{color:#bed4dd;min-width:38px;text-align:center;font:600 12px var(--num);font-variant-numeric:tabular-nums}
+#deck-window{position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-5px}
+#deck-window.dragging,#deck-window.dragging *{cursor:grabbing}
+.stage-grid{position:absolute;bottom:-52%;left:-28%;width:156%;height:128%;transform:perspective(380px) rotateX(66deg);transform-origin:50% 55%;background-image:linear-gradient(#86caca28 1px,transparent 1px),linear-gradient(90deg,#86caca22 1px,transparent 1px);background-size:62px 31px;mask-image:radial-gradient(ellipse at center,#000,transparent 63%);pointer-events:none}
+#deck-scene{pointer-events:none;position:absolute;inset:0;perspective:1250px;perspective-origin:50% 46%;transform-style:preserve-3d}
+.unit-face{--tone:#91e5d8;--tint:#1c4d4c;position:absolute;top:50%;left:50%;margin:0;box-sizing:border-box;width:44%;height:235px;padding:20px 24px 16px;border:1px solid color-mix(in srgb,var(--tone) 47%,#203a49);border-radius:13px;text-align:left;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%;background:radial-gradient(ellipse at 96% -45%,color-mix(in srgb,var(--tone) 20%,var(--tint)),transparent 64%),linear-gradient(115deg,var(--tint),#152d3a 90%);box-shadow:inset 0 1px 0 #ffffff22,0 4px 0 #142c3b,0 16px 26px -10px #000b;will-change:transform,opacity}
+.unit-face[data-side="true"]{cursor:pointer}.unit-face[data-side="true"] .unit-open{pointer-events:none}
+.unit-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 12px;border-bottom:1px solid #c5edeb32}
+.unit-head h3{display:flex;gap:9px;align-items:baseline;line-height:1.08;font-weight:650;margin:0;font-size:25px;letter-spacing:.02em;color:#eef9f6}
+.unit-head h3 b{font:650 34px/.95 var(--num);letter-spacing:-1.1px;color:var(--tone)}
+.unit-head p{color:#b9d0d4;font-size:12px;margin-top:4px}
+.unit-emblem{flex:none;display:grid;place-items:center;width:37px;height:37px;border:1px solid color-mix(in srgb,var(--tone) 44%,transparent);border-radius:9px;color:var(--tone);background:#0d273640}
+.unit-emblem svg{width:22px;height:22px}
+.unit-body{display:grid;grid-template-columns:1fr 1.12fr;gap:14px;align-items:center;min-height:108px}
+.unit-primary>small,.unit-list-title{font-size:12px;font-weight:450;color:#c4dadd}
+.unit-primary strong{display:block;font:600 39px/1.16 var(--num);letter-spacing:-1.7px;color:#f1f9f6;white-space:nowrap}
+.unit-primary strong i{font:500 13px var(--font);letter-spacing:0;margin-left:4px;color:#c4ddda}
+.unit-ledger{border-left:1px solid #8bb4bd47;padding-left:16px;min-width:0}
+.unit-list-title{font-weight:560;color:var(--tone);margin-bottom:5px}
+.unit-row{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13px;line-height:19px;color:#d7e8e7}
+.unit-row b{white-space:nowrap;font:550 14px var(--num);color:#f0f6f5}
+.unit-base{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid #c5edeb28;color:#adc6ce;font-size:11px}
+.unit-open{color:var(--tone);font-size:12px;font-weight:600;white-space:nowrap;border-radius:3px}
+#unit-rail{display:grid;grid-template-columns:repeat(6,1fr);margin:0 23px 14px;border-top:1px solid #395261;gap:6px}
+.unit-tab{position:relative;padding:10px 4px 3px;font-size:14px;text-align:center;color:#a6bac8;line-height:19px}
+.unit-tab small{display:block;font-size:10px;line-height:14px;color:#8faab9}
+.unit-tab::before{content:'';position:absolute;left:25%;right:25%;top:-1px;height:2px;background:transparent;border-radius:2px}
+.unit-tab[aria-pressed=true]{color:#eafafa;font-weight:650}.unit-tab[aria-pressed=true]::before{background:var(--tone)}
+.unit-tab[aria-pressed=true] small{color:var(--tone)}
+.screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:900px){
- #layout-open{height:30px;padding:0 8px;font-size:12px}
- .spatial-ready .hero{grid-template-columns:minmax(0,1fr)}
- .spatial-ready .analysis,.spatial-ready .monitor{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
- .spatial-panel.hero-data{padding:16px;min-height:220px}.spatial-panel.map-block{min-height:212px}
- .spatial-panel.sales-panel{min-height:193px}.spatial-grip{width:28px;height:30px;margin-right:1px}
- .spatial-panel .section-head h2 span{white-space:normal}.spatial-slot.is-target::after{bottom:4px}
+ body[data-workspace=business] .board{display:flex;flex-direction:column}body[data-workspace=business] header{order:-2}
+ body[data-workspace=business] #business-deck{order:-1;margin:0 0 12px}
+ #workspace-switch{margin-left:auto}#workspace-switch button{font-size:11px;padding:4px 7px}
+ #business-deck{height:380px}.deck-top{padding:12px 13px 3px}.deck-title h2{font-size:17px}.deck-title span{font-size:11px}.deck-gesture{display:none}
+ .unit-face{width:68%;padding:16px 18px 13px;height:218px}
+ .unit-primary strong{font-size:33px}.unit-head h3{font-size:21px}.unit-head h3 b{font-size:28px}
+ #unit-rail{margin:0 12px 8px;gap:2px}.unit-tab{font-size:12px}.unit-tab small{font-size:9px}
 }
-@media(prefers-reduced-motion:reduce){.spatial-panel,.spatial-slot.is-target>.spatial-panel{transition:none;transform:none}.spatial-panel.is-dragged{box-shadow:0 3px 10px #07101999}}
-.spatial-grip{position:relative;z-index:3}.spatial-panel .member>*{pointer-events:none}
-#drag-cue{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:10001;pointer-events:none;background:#102e3ef5;border:1px solid #71b8b3;color:#d2fff4;border-radius:7px;box-shadow:0 8px 24px #030b1694;padding:7px 14px;font-size:13px;white-space:nowrap}
+@media(max-width:580px){
+ #workspace-switch{margin-left:0}.deck-tools{gap:6px}.deck-tools button{width:29px;height:29px}
+ #business-deck{height:381px}
+ .unit-face{width:78%;padding:13px 15px 10px;height:219px}.unit-head{padding-bottom:8px}.unit-emblem{width:29px;height:29px}.unit-emblem svg{width:17px;height:17px}
+ .unit-head p{font-size:10px}.unit-head h3{font-size:19px;gap:5px}.unit-head h3 b{font-size:27px}
+ .unit-body{grid-template-columns:1fr 1.1fr;min-height:108px;gap:7px}.unit-primary strong{font-size:clamp(20px,6vw,32px);letter-spacing:-1px;white-space:normal}.unit-primary strong i{font-size:10px}
+ .unit-primary>small,.unit-list-title{font-size:10px}.unit-ledger{padding-left:7px}.unit-row{display:block;line-height:13px;font-size:10px;margin-bottom:3px}.unit-row b{font-size:11px;float:right}
+ .unit-base{font-size:9px;gap:4px}.unit-open{font-size:10px}#unit-rail{grid-template-columns:repeat(3,1fr);gap:2px 6px}
+ .unit-tab{padding:5px 3px;line-height:16px;border-radius:4px}.unit-tab small{display:none}.unit-tab[aria-pressed=true]{background:#24404d}.unit-tab::before{display:none}
+}
+@media(max-width:360px){.unit-face{padding-inline:10px}.unit-head h3{font-size:17px}.unit-row{display:flex;flex-direction:column;gap:0}.unit-row b{float:none}.unit-primary strong i{display:block}.unit-body{min-height:117px}.unit-base{padding-top:5px}.deck-title span{display:none}}
+
+.adj-name{display:none}
+@media(max-width:580px){
+ .deck-tools button{width:auto;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding-inline:6px;border-radius:15px;font-size:19px}
+ .adj-name{display:inline;font:600 10px var(--num)}
+ .deck-title span{display:none}.deck-gesture{display:inline;font-size:10px;margin:0}
+}
+@media(max-width:360px){.deck-gesture{display:none}}
 
 </style>
 </head>
-<body>
+<body data-workspace="business">
 <div class="viewport"><main class="board" aria-label="家家健康数字驾驶舱">
 <header>
   <div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#86E5E2"/><path d="M8 22h6l3-9 5 16 3-10 2 3h5" stroke="#0b2934" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>家家健康</b><span>Family Health</span></div></div>
   <div class="head-title"><h1>S2B2C 国际平台数字驾驶舱</h1><p>International Platform · Executive Dashboard</p></div>
-  <div class="tools"><button id="layout-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 7 8-4 8 4-8 4zM2 10l8 4 8-4M2 13l8 4 8-4"/></svg>3D 换位</button><div class="reel-controls"><strong id="tour-state">自动巡播</strong><button id="tour-toggle" type="button">Ⅱ  暂停</button><button id="tour-next" type="button" aria-label="下一站，暂停巡播" title="下一站">›</button></div>
+  <div id="workspace-switch" role="group" aria-label="驾驶舱视图"><button id="workspace-business" aria-pressed="true">业务模块</button><button id="workspace-overview" aria-pressed="false">集团总览</button></div><div class="tools"><div class="reel-controls"><strong id="tour-state">自动巡播</strong><button id="tour-toggle" type="button">Ⅱ  暂停</button><button id="tour-next" type="button" aria-label="下一站，暂停巡播" title="下一站">›</button></div>
   <div class="select-wrap"><span class="icon" data-icon="calendar"></span><select id="period" aria-label="时间范围 Reporting period"></select></div>
   <div class="select-wrap"><span class="icon" data-icon="globe"></span><select id="market" aria-label="区域筛选 Market"></select></div>
   <button id="report" class="report" title="生成经营简报 Generate brief"><span class="icon" data-icon="report"></span>经营简报</button></div>
@@ -183,6 +187,13 @@ body.panel-dragging .hero,body.panel-dragging .analysis,body.panel-dragging .mon
   <rect width="780" height="235" fill="url(#grid)"/><use href="#continent" fill="url(#land)" stroke="#568293" stroke-width=".7"/><use href="#continent" fill="url(#landgrain)"/><rect width="165" height="235" fill="url(#haze)"/>
   <g id="routes"></g><g id="traffic" pointer-events="none"></g><circle id="map-halo" fill="none" stroke="#95ffdd" stroke-width="1.6" pointer-events="none"/><g id="pins"></g></svg><div class="map-key"><span id="scene-index"></span><b id="scene-name"></b><span id="map-mode"></span><span id="scene-rail" aria-hidden="true"></span></div></div>
   <aside class="sales-panel"><div class="section-head"><h2>零售平台销售 <span>Retail sales</span></h2><button class="arrow" data-detail="platforms" aria-label="零售平台销售明细"></button></div><div class="sales-scope" id="sales-scope"></div><div id="map-sales"></div></aside><div id="reel-progress"></div>
+</section>
+
+<section id="business-deck" aria-labelledby="deck-heading" aria-roledescription="轮播">
+  <div class="deck-top"><div class="deck-title"><h2 id="deck-heading">业务模块</h2><span>Business units</span></div><div class="deck-tools"><span class="deck-gesture">左右滑动切换</span><button type="button" id="deck-prev" aria-label="上一个业务模块">‹ <span class="adj-name" id="unit-prev-name"></span></button><span id="deck-counter" aria-hidden="true"></span><button type="button" id="deck-next" aria-label="下一个业务模块"><span class="adj-name" id="unit-next-name"></span> ›</button></div></div>
+  <div id="deck-window" tabindex="0" role="group" aria-label="业务模块展台，左右滑动或使用左右方向键切换"><div class="stage-grid" aria-hidden="true"></div><div id="deck-scene"></div></div>
+  <div id="unit-rail" role="group" aria-label="选择业务模块"></div>
+  <span class="screen-reader" id="deck-status" role="status" aria-atomic="true"></span>
 </section>
 
 <section class="kpis surface" id="kpis" aria-label="经营指标 Operating metrics"></section>
@@ -205,8 +216,6 @@ body.panel-dragging .hero,body.panel-dragging .analysis,body.panel-dragging .mon
 <footer><span><i></i>130 万+来自需求材料，经营与随访数字均为模拟。 <small>Operating figures are illustrative.</small></span><span class="foot-tools"><button data-detail="supply">供应链明细 ↗</button><span id="foot-scope"></span></span></footer>
 </main></div>
 
-<span class="layout-live" id="layout-live" role="status"></span>
-<dialog id="layout-dialog" aria-labelledby="layout-title" aria-describedby="layout-hint"><div class="dialog-head"><div><h2 id="layout-title">板块换位</h2><p>3D workspace</p></div><button id="layout-close" class="close" aria-label="关闭布局面板">×</button></div><p id="layout-hint" class="layout-hint"></p><div class="layout-choices" id="layout-choices"></div><div class="layout-foot"><label><input type="checkbox" id="layout-auto">随巡播自动换位</label><button id="layout-reset" type="button">恢复默认顺序</button></div></dialog>
 <dialog id="detail-dialog"><div class="dialog-head"><div><div class="scope-info" id="detail-scope"></div><h2 id="detail-title"></h2><p id="detail-en"></p></div><button class="close" id="close" aria-label="关闭 Close">×</button></div><div class="topic-tabs" id="topic-tabs" aria-label="专题视图"></div><div class="area-control" id="area-control" hidden><label for="topic-area" id="area-label"></label><select id="topic-area"></select></div><p class="detail-intro" id="detail-intro"></p><div id="detail-chart"></div><div class="detail-table"><table><thead><tr id="detail-columns"></tr></thead><tbody id="detail-rows"></tbody></table></div><div class="dialog-foot"><span>演示视图 · Demo</span><button id="export"><span class="icon" data-icon="download"></span>导出当前明细 CSV</button></div></dialog>
 <script>'use strict';
 const $ = selector => document.querySelector(selector);
@@ -254,7 +263,7 @@ $('#period').innerHTML=periods.map(p=>'<option value="'+p.id+'">'+p.cn+'</option
 $('#market').innerHTML=markets.map(m=>'<option value="'+m.id+'">'+m.cn+'</option>').join('');
 $('#period').value='month';
 $('#legend').innerHTML=seriesNames.map((n,i)=>'<span><i style="background:'+colors[i]+'"></i>'+n+'</span>').join('');
-$('#business-nav').insertAdjacentHTML('beforeend',business.map(([id,cn,en])=>'<button data-detail="'+id+'"><b>'+cn+'</b><small>'+en+'</small></button>').join(''));
+$('#business-nav').insertAdjacentHTML('beforeend',business.map(([id,cn,en])=>'<button data-jump-unit="'+id+'"><b>'+cn+'</b><small>'+en+'</small></button>').join(''));
 function mapXY(m){return [(m.lon-105)*5+370,(45-m.lat)*4.3]}
 function drawMap(){
  const sites=markets.slice(1),[hx,hy]=mapXY(sites[0]);
@@ -514,6 +523,7 @@ function renderNewPanels(d) {
   $('#care-summary').innerHTML='<button data-detail="stroke" class="care-gauge" aria-label="查看接听率和分母"><svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="#244359" stroke-width="7"/><circle cx="50" cy="50" r="43" fill="none" stroke="#7be5df" stroke-width="7" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="'+(circumference*rate)+' '+circumference+'"/></svg><span><b>'+pct(rate)+'</b><small>接听率</small></span></button><div class="care-readings">'+[['AI 外呼','Called',care.called],['已接听','Reached',care.answered],['待回拨','Pending',care.pending]].map(([cn,en,n])=>'<div><span>'+cn+' <small>'+en+'</small></span><b>'+fmt(n)+'</b></div>').join('')+'</div>';
   const deltas=procurement(d);
   $('#supply').innerHTML=line('比价品规','Sample SKUs',fmt(deltas.length)+' 项')+line('价格待核','Review',fmt(deltas.filter(v=>v.status==='待复核').length)+' 项')+line('最大涨幅','Largest rise','+'+pct(Math.max(...deltas.map(v=>v.delta))));
+  unitDeck.updateData(d);
   $('#local').innerHTML='零售成交额 <small>Retail GMV</small><b>¥ '+money(sales.gross/100)+' 万</b>';
 }
 
@@ -613,17 +623,15 @@ $('#period').addEventListener('change',()=>{stopReplay();resetReplay();chooseSce
 function resizeBoard(){
  const box=$('.viewport'), board=$('.board');
  if(window.innerWidth<=900){box.removeAttribute('style');board.removeAttribute('style');return}
- const contentHeight=board.offsetHeight||900;
- const scale=Math.min(window.innerWidth/1600,window.innerHeight/contentHeight);
+ const scale=Math.min(window.innerWidth/1600,window.innerHeight/900);
  const usableScale=Math.max(Math.min(window.innerWidth/1600,.67),scale);
- box.style.width=1600*usableScale+'px';box.style.height=contentHeight*usableScale+'px';board.style.transform='scale('+usableScale+')';
+ box.style.width=1600*usableScale+'px';box.style.height=900*usableScale+'px';board.style.transform='scale('+usableScale+')';
 }
 // The replay is local. Each cycle starts from the selected period's baseline.
 const sceneOrder=['all','xs','th','vn','hk','my','sg','id'];
 const sceneLength=6000;
 const beatTimes=[1200,3150,4550];
 const noMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-let layoutBusy=false;
 const replay={
   playing:!noMotion.matches,sceneTime:0,elapsed:0,beat:0,previousFrame:null,
   sales:new Map(),callbacks:Array(7).fill(0),history:[],lastSecond:-1,frame:0
@@ -684,7 +692,7 @@ function syncControls() {
   $('#tour-toggle').setAttribute('aria-label',replay.playing?'暂停自动巡播':'继续自动巡播');
   $('#tour-toggle').textContent=replay.playing?'Ⅱ  暂停':'▶  继续';
   $('#tour-state').textContent=replay.playing?'自动巡播':'已暂停';
-  document.body.classList.toggle('reel-paused',!replay.playing||document.hidden||dialog.open||layoutBusy);
+  document.body.classList.toggle('reel-paused',!replay.playing||document.hidden||dialog.open);
 }
 function stopReplay() {
   replay.playing=false;replay.previousFrame=null;cancelAnimationFrame(replay.frame);syncControls();
@@ -747,13 +755,13 @@ function paintMotion() {
   if(second!==replay.lastSecond){$('#replay-time').textContent=clockLabel();replay.lastSecond=second;}
 }
 function forwardScene() {
+  if(unitDeck.tourStep())return;
   const next=(sceneOrder.indexOf(model.m.id)+1)%sceneOrder.length;
   if(next===0)resetReplay();
   chooseScene(sceneOrder[next],false);
-  if(replay.playing)window.dispatchEvent(new Event("family-health:tour-step"));
 }
 function frame(now) {
-  if(!replay.playing||document.hidden||dialog.open||layoutBusy){replay.previousFrame=null;return;}
+  if(!replay.playing||document.hidden||dialog.open){replay.previousFrame=null;return;}
   const delta=replay.previousFrame===null?0:Math.min(180,Math.max(0,now-replay.previousFrame));
   replay.previousFrame=now;replay.sceneTime+=delta;replay.elapsed+=delta;
   while(replay.beat<beatTimes.length&&replay.sceneTime>=beatTimes[replay.beat])replayEvent(replay.beat++);
@@ -762,7 +770,7 @@ function frame(now) {
 }
 function scheduleFrame() {
   cancelAnimationFrame(replay.frame);
-  if(replay.playing&&!document.hidden&&!dialog.open&&!layoutBusy)replay.frame=requestAnimationFrame(frame);
+  if(replay.playing&&!document.hidden&&!dialog.open)replay.frame=requestAnimationFrame(frame);
 }
 const ns='http://www.w3.org/2000/svg';
 function svgPart(tag,attrs,parent) {
@@ -915,289 +923,212 @@ $('#view-globe').addEventListener('click',()=>setView(true));
 $('#view-flat').addEventListener('click',()=>setView(false));
 if(gc)new ResizeObserver(()=>{resizeGlobe();drawGlobe(true)}).observe(globeCanvas);
 
-render();resizeBoard();setView(true);paintScene();syncControls();scheduleFrame();window.addEventListener('resize',resizeBoard);
-</script>
-<script>
-(() => {
-  const catalog = [
-    ['members', '平台累计会员', '.hero-data', 'lead'],
-    ['network', '亚太站点', '.map-block', 'lead'],
-    ['sales', '零售平台销售', '.sales-panel', 'lead'],
-    ['revenue', '业务营收趋势', '.revenue', 'analytical'],
-    ['conversion', 'S2B2C 转化', '#funnel', 'analytical'],
-    ['outreach', '脑卒中随访', '.care-card', 'analytical'],
-    ['procurement', '采购监管', '#supply', 'compact'],
-    ['ai', 'AI 服务', '#ai', 'compact'],
-    ['channels', '渠道业绩', '#channels', 'compact'],
-    ['risk', '风险监测', '#risk', 'compact']
-  ];
-  const key = 'familyhealth.spatial-layout.v1';
-  const ids = catalog.map(([id]) => id);
-  const labels = new Map(catalog.map(([id, name]) => [id, name]));
-  const panels = new Map();
-  const slots = [];
-  const animations = new Map();
-  const picker = $('#layout-dialog');
-  const choices = $('#layout-choices');
-  const preference = $('#layout-auto');
-  const reset = $('#layout-reset');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let automatic = !reduced.matches && innerWidth > 900;
-  let source = null, drag = null, flyStep = 0, scrollingFrame = 0, hoverPanel = null;
-  const cue=document.createElement('div');cue.id='drag-cue';cue.hidden=true;cue.setAttribute('aria-hidden','true');document.body.appendChild(cue);
-  let opener = null, suppressClickUntil = 0, lastInteraction = -Infinity;
-
-  function hold(value) {
-    layoutBusy = value;
-    replay.previousFrame = null;
-    syncControls();
-    scheduleFrame();
+const unitDeck=(() => {
+  const units=business.map(([id,cn,en],i)=>({
+    id,cn,en,tone:['#91c1fa','#87e3d1','#c8b7fb','#f0c78b','#a5dcb9','#aebffa'][i],
+    tint:['#203d60','#174943','#423853','#514136','#254a41','#343f5c'][i],
+    icon:['shops','trade','book','globe','heart','users'][i],
+    short:['B2B','B2C','E2C','跨境','医疗','AI'][i]
+  }));
+  const count=units.length, stage=$('#deck-window'),scene=$('#deck-scene'),rail=$('#unit-rail');
+  const cards=[],tabs=[];
+  let active=1, phase=1, motion=0,gesture=null,skipClickUntil=0,wheelTime=-Infinity,wheelSum=0,autoSteps=0;
+  let deckWidth=0,previousLayout='';
+  const wrap=n=>((n%count)+count)%count;
+  const distance=n=>wrap(n+count/2)-count/2;
+  const isOpen=()=>document.body.dataset.workspace==='business';
+  function form(tag,cls,text=''){
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(text)el.textContent=text;
+    return el;
   }
-  function currentOrder() {
-    return slots.map(slot => slot.firstElementChild.dataset.panel);
+  for(const [i,u] of units.entries()){
+    const card=form('article','unit-face');card.dataset.unit=u.id;card.setAttribute('role','group');
+    card.setAttribute('aria-roledescription','业务模块');card.setAttribute('aria-label',u.cn+'，第 '+(i+1)+' 项，共 '+count+' 项');
+    card.style.setProperty('--tone',u.tone);card.style.setProperty('--tint',u.tint);
+    const head=form('div','unit-head'),names=form('div'),h=form('h3');
+    const parts=u.cn.split(' ');
+    if(parts.length>1){h.append(form('b',null,parts[0]),document.createTextNode(parts.slice(1).join(' ')));}
+    else h.textContent=u.cn;
+    names.append(h,form('p',null,u.en));
+    const emblem=form('span','unit-emblem');emblem.setAttribute('aria-hidden','true');emblem.innerHTML=icon(u.icon);head.append(names,emblem);
+    const body=form('div','unit-body'),primary=form('div','unit-primary'),label=form('small'),number=form('strong'),value=document.createTextNode(''),measure=form('i');
+    number.append(value,measure);primary.append(label,number);
+    const ledger=form('div','unit-ledger'),ledgerTitle=form('div','unit-list-title');ledger.appendChild(ledgerTitle);
+    const lines=Array.from({length:3},()=>{const row=form('div','unit-row'),label=form('span'),value=form('b');row.append(label,value);ledger.appendChild(row);return {row,label,value}});
+    body.append(primary,ledger);
+    const base=form('div','unit-base'),scope=form('span'),more=form('button','unit-open','查看业务明细 ↗');
+    more.type='button';more.setAttribute('aria-label','查看'+u.cn+'明细');
+    more.addEventListener('click',e=>{e.stopPropagation();if(performance.now()>=skipClickUntil && active===i)openDetail(u.id)});
+    base.append(scope,more);card.append(head,body,base);scene.appendChild(card);
+    cards.push({card,label,value,measure,ledgerTitle,lines,scope,more});
+    const tab=form('button','unit-tab');tab.type='button';tab.dataset.unit=u.id;tab.style.setProperty('--tone',u.tone);
+    tab.append(document.createTextNode(u.cn),form('small',null,u.en));
+    tab.addEventListener('click',()=>select(i,true));rail.appendChild(tab);tabs.push(tab);
   }
-  function storeLayout() {
-    try { localStorage.setItem(key, JSON.stringify({order:currentOrder(), automatic})); }
-    catch { /* Layout still works for this visit when storage is unavailable. */ }
-  }
-  function isValid(order) {
-    return Array.isArray(order) && order.length === ids.length &&
-      new Set(order).size === ids.length && order.every(id => panels.has(id));
-  }
-  function place(order) {
-    order.forEach((id, i) => {
-      const panel = panels.get(id);
-      if (panel.parentNode !== slots[i]) slots[i].appendChild(panel);
+  function updateData(d){
+    const s=salesLedger(d),checks=Math.round(d.health*.46),online=Math.round(d.health*.34);
+    const values=[
+      ['期末 B 端商户',fmt(d.shops),'家','渠道成交额 · 万元',['连锁药房','医疗机构','区域经销'].map((n,i)=>[n,fmt(d.channel[i])] )],
+      ['零售成交额',money(s.gross/100),'万元','线上平台成交额 · 万元',s.ledger.map(r=>[r.name,money(r.amount/100)])],
+      ['参与学员',fmt(d.learners),'人','教学运营',[['在架课程',fmt(d.courses)+' 门'],['培训场次',fmt(d.count(248))+' 场'],['发放证书',fmt(d.count(1940))+' 张']]],
+      ['跨境营收',money(Number(d.seriesTotals[3].toFixed(2))),'万元','订单与履约',[['跨境订单',fmt(d.count(6420))+' 单'],['海外仓发货',fmt(d.count(4280))+' 单'],['清关处理中',fmt(d.clearance)+' 批']]],
+      ['健康服务量',fmt(d.health),'人次','服务构成 · 人次',[['体检服务',fmt(checks)],['互联网医院',fmt(online)],['爱心医院',fmt(d.health-checks-online)]]],
+      ['模型调用量',fmt(d.count(264800)),'次','服务使用量 · 次',[['AI 健康咨询',fmt(d.ai)],['智能客服',fmt(d.chat)],['推荐触达',fmt(d.rec)]]]
+    ];
+    const scope=d.p.name+' · '+(d.m.short||d.m.cn);
+    function put(node,v){if(node.textContent!==v)node.textContent=v}
+    values.forEach(([name,value,unit,title,lines],i)=>{
+      const c=cards[i];put(c.label,name);if(c.value.data!==value)c.value.data=value;
+      put(c.measure,unit);put(c.ledgerTitle,title);put(c.scope,scope);
+      lines.forEach(([k,v],j)=>{put(c.lines[j].label,k);put(c.lines[j].value,v)});
     });
   }
-  function announce(message) { $('#layout-live').textContent = message; }
-  function clearHover() {
-    if (!hoverPanel) return;
-    hoverPanel.style.removeProperty('--lean-x');
-    hoverPanel.style.removeProperty('--lean-y');
-    hoverPanel = null;
-  }
-  function cancelFlights() {
-    for (const a of animations.values()) a.cancel();
-    animations.clear();
-    for (const slot of slots) slot.classList.remove('is-moving');
-  }
-  function rects() {
-    return new Map([...panels].map(([id, panel]) => [id, panel.getBoundingClientRect()]));
-  }
-  function animateLayout(before) {
-    resizeBoard();
-    if (reduced.matches) return;
-    const scale = $('.board').getBoundingClientRect().width / $('.board').offsetWidth;
-    for (const [id, panel] of panels) {
-      const a = before.get(id), b = panel.getBoundingClientRect();
-      if (!b.width || !b.height) continue;
-      const x = (a.left-b.left)/scale, y = (a.top-b.top)/scale;
-      const sx = a.width/b.width, sy = a.height/b.height;
-      if (Math.abs(x)+Math.abs(y)<1 && Math.abs(sx-1)+Math.abs(sy-1)<.01) continue;
-      const slot = panel.parentElement;
-      slot.classList.add('is-moving');
-      const tilt = (x>0 || (x===0 && y>0)) ? -8 : 8;
-      const animation = panel.animate([
-        {transform:'translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'},
-        {offset:.42, transform:'translate('+x*.52+'px,'+(y*.52-10)+'px) perspective(1100px) translateZ(35px) rotateY('+tilt+'deg) rotateX(3deg) scale('+(1+(sx-1)*.52)+','+(1+(sy-1)*.52)+')',boxShadow:'0 14px 28px #020b13b8'},
-        {transform:'translate(0,0) perspective(1100px) rotateY(0) scale(1)'}
-      ],{duration:620,easing:'cubic-bezier(.23,.78,.28,1)',fill:'none'});
-      animations.set(id, animation);
-      const finish = () => {
-        if (animations.get(id) === animation) {
-          animations.delete(id);
-          slot.classList.remove('is-moving');
-        }
-      };
-      animation.onfinish = finish; animation.oncancel = finish;
-    }
-  }
-  function swap(a, b, manual, before) {
-    if (!a || !b || a === b) return;
-    clearHover();
-    const positions = before || rects();
-    cancelFlights();
-    const first = panels.get(a), second = panels.get(b);
-    const slotA = first.parentElement, slotB = second.parentElement;
-    slotA.appendChild(second); slotB.appendChild(first);
-    animateLayout(positions);
-    if (manual) {
-      automatic = false;preference.checked = false;storeLayout();
-      announce(labels.get(a)+'与'+labels.get(b)+'已交换位置。');
-    }
-  }
-  function chooserState() {
-    $('#layout-hint').textContent = source
-      ? '已选「'+labels.get(source)+'」，请选择要与它交换位置的板块。'
-      : '选择两个板块交换位置，也可以直接拖动大屏上的六点手柄。';
-    for (const btn of choices.children) btn.setAttribute('aria-pressed',btn.dataset.choice===source);
-    reset.disabled = currentOrder().every((id,i)=>id===ids[i]);
-    preference.checked = automatic;
-  }
-  function openChooser(id, trigger) {
-    if (drag || picker.open) return;
-    lastInteraction=performance.now();
-    clearHover();cancelFlights();
-    source=id;opener=trigger;
-    chooserState();hold(true);picker.showModal();
-    const first = source ? choices.querySelector('button[aria-pressed="false"]') : choices.firstElementChild;
-    first.focus({preventScroll:true});
-  }
-  catalog.forEach(([id, name, selector, size]) => {
-    const found=$(selector);
-    const panel=found.matches('article,.hero-data,.map-block,.sales-panel') ? found : found.closest('article');
-    const slot=document.createElement('div');
-    slot.className='spatial-slot';
-    slot.dataset.slot=String(slots.length);
-    panel.before(slot);slot.appendChild(panel);slots.push(slot);
-    panel.dataset.panel=id;panel.dataset.size=size;panel.classList.add('spatial-panel');
-    panels.set(id,panel);
-    const grip=document.createElement('button');
-    grip.type='button';grip.className='spatial-grip';
-    grip.title='拖动换位 · '+name;
-    grip.setAttribute('aria-label','移动板块：'+name);
-    panel.querySelector('h2').prepend(grip);
-    grip.addEventListener('click',e=>{
-      e.preventDefault();e.stopPropagation();
-      if (e.detail===0 || performance.now() >= suppressClickUntil) openChooser(id,grip);
+  function pose(){
+    const w=deckWidth;
+    if(!w)return;
+    const small=w<565;
+    const step=w*(small?.64:w<900?.54:.43);
+    cards.forEach(({card},i)=>{
+      const d=distance(i-phase),a=Math.abs(d),f=Math.min(1,a);
+      // Invisible rear faces cross the seam without passing through the foreground.
+      card.style.visibility=a>=1.92?'hidden':'visible';
+      card.style.pointerEvents=a>1.45?'none':'auto';
+      if(a>=1.92)return;
+      const x=d*step,z=-(small?182:240)*Math.min(a,1.8),angle=Math.sign(d)*f*(small?40:29),scale=1-.055*f;
+      card.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(2)+'px,'+(9*f).toFixed(2)+'px,'+z.toFixed(2)+'px) rotateY('+angle.toFixed(2)+'deg) scale('+scale.toFixed(3)+')';
+      card.style.opacity=String(Math.max(0,(1-.16*f)*Math.min(1,(1.92-a)/.65)));
+      card.style.zIndex=String(100-Math.round(35*a));
     });
-    const btn=document.createElement('button');
-    btn.type='button';btn.className='layout-choice';btn.dataset.choice=id;btn.textContent=name;
-    choices.appendChild(btn);
-  });
-  try {
-    const saved=JSON.parse(localStorage.getItem(key));
-    if(saved && isValid(saved.order)) {
-      place(saved.order);automatic=saved.automatic===true && !reduced.matches;
-    }
-  } catch { /* Corrupt or unavailable preferences use the default order. */ }
-  document.body.classList.add('spatial-ready');resizeBoard();
-  $('#layout-open').addEventListener('click',e=>openChooser(null,e.currentTarget));
-  $('#layout-close').addEventListener('click',()=>picker.close());
-  picker.addEventListener('click',e=>{
-    if(e.target!==picker)return;
-    const r=picker.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close();
-  });
-  picker.addEventListener('close',()=>{
-    hold(false);source=null;
-    if(opener?.isConnected)opener.focus({preventScroll:true});
-    opener=null;
-  });
-  choices.addEventListener('click',e=>{
-    const btn=e.target.closest('[data-choice]');
-    if(!btn)return;
-    const id=btn.dataset.choice;
-    if(!source || source===id){source=source===id?null:id;chooserState();return;}
-    const from=source;picker.close();swap(from,id,true);
-  });
-  preference.addEventListener('change',()=>{automatic=preference.checked;storeLayout();});
-  reset.addEventListener('click',()=>{
-    const before=rects();cancelFlights();picker.close();
-    place(ids);automatic=false;preference.checked=false;storeLayout();animateLayout(before);
-    announce('已恢复默认板块顺序。');
-  });
-
-  function boardScale() { return $('.board').getBoundingClientRect().width / $('.board').offsetWidth; }
-  function updateDrag() {
-    if(!drag?.started)return;
-    const {panel,slot,x,y,offsetX,offsetY,scale}=drag;
-    const r=slot.getBoundingClientRect();
-    const clip=$('.viewport').getBoundingClientRect();
-    const left=Math.max(clip.left+4,Math.min(clip.right-r.width-4,x-offsetX));
-    const top=Math.max(4,Math.min(innerHeight-r.height-6,y-offsetY));
-    const dx=(left-r.left)/scale,dy=(top-r.top)/scale;
-    const roll=reduced.matches?0:Math.max(-13,Math.min(13,dx*.055));
-    const pitch=reduced.matches?0:Math.max(-8,Math.min(9,-dy*.045+2));
-    panel.style.transform='translate('+dx+'px,'+dy+'px) perspective(1000px) rotateX('+pitch+'deg) rotateY('+roll+'deg) scale('+(reduced.matches?1:1.035)+')';
-    const target=document.elementsFromPoint(x,y).map(el=>el.closest('.spatial-slot')).find(s=>s && s!==slot);
-    if(drag.target!==target){
-      drag.target?.classList.remove('is-target');target?.classList.add('is-target');drag.target=target;
-      cue.textContent=target?labels.get(panel.dataset.panel)+'  ⇄  '+labels.get(target.firstElementChild.dataset.panel):'移动「'+labels.get(panel.dataset.panel)+'」';
-    }
   }
-  function edgeScroll() {
-    if(!drag?.started)return;
-    const boundary=55;
-    const dir=drag.y<boundary?drag.y-boundary:drag.y>innerHeight-boundary?drag.y-innerHeight+boundary:0;
-    if(dir && document.documentElement.scrollHeight>innerHeight){
-      window.scrollBy({top:Math.sign(dir)*Math.min(15,Math.abs(dir)*.3),behavior:'instant'});
-      updateDrag();
+  function syncSelection(){
+    cards.forEach(({card,more},i)=>{
+      const selected=i===active;
+      card.dataset.side=String(!selected);card.setAttribute('aria-hidden',String(!selected));more.tabIndex=selected?0:-1;
+      more.textContent=selected?'查看业务明细 ↗':'切换到此模块';
+      tabs[i].setAttribute('aria-pressed',String(selected));
+    });
+    const prev=units[wrap(active-1)],next=units[wrap(active+1)];
+    $('#unit-prev-name').textContent=prev.short;$('#unit-next-name').textContent=next.short;
+    $('#deck-prev').setAttribute('aria-label','上一个业务模块，'+prev.cn);
+    $('#deck-next').setAttribute('aria-label','下一个业务模块，'+next.cn);
+    $('#deck-counter').textContent=(active+1)+' / '+count;
+    $('#deck-status').textContent=units[active].cn+' · '+units[active].en;
+  }
+  function stopTween(){cancelAnimationFrame(motion);motion=0}
+  function settle(target){
+    stopTween();
+    const start=phase,travel=target-start;
+    if(noMotion.matches||Math.abs(travel)<.001){phase=wrap(target);pose();return;}
+    const begin=performance.now(),duration=Math.min(700,480+Math.abs(travel)*60);
+    function tick(now){
+      const t=Math.max(0,Math.min(1,(now-begin)/duration)),ease=1-(1-t)**3;
+      phase=start+travel*ease;pose();
+      if(t<1)motion=requestAnimationFrame(tick);
+      else {phase=wrap(target);motion=0;pose()}
     }
-    scrollingFrame=requestAnimationFrame(edgeScroll);
+    motion=requestAnimationFrame(tick);
   }
-  function endDrag(commit) {
-    if(!drag)return;
-    const d=drag;drag=null;cancelAnimationFrame(scrollingFrame);
-    if(!d.started)return;
-    cue.hidden=true;
-    const before=rects();
-    d.panel.style.removeProperty('transform');
-    d.panel.classList.remove('is-dragged');d.slot.classList.remove('is-lifted');
-    d.target?.classList.remove('is-target');document.body.classList.remove('panel-dragging');
-    if(document.documentElement.hasPointerCapture(d.pointer))document.documentElement.releasePointerCapture(d.pointer);
-    suppressClickUntil=performance.now()+350;
-    if(commit && d.target)swap(d.panel.dataset.panel,d.target.firstElementChild.dataset.panel,true,before);
-    else animateLayout(before);
-    lastInteraction=performance.now();hold(false);
+  function select(index,user=false){
+    if(user){stopReplay();autoSteps=0;}
+    active=wrap(index);syncSelection();
+    settle(phase+distance(active-phase));
   }
-  document.addEventListener('pointerdown',e=>{
-    if(!drag)suppressClickUntil=0;
-    if(!e.isPrimary||e.button!==0||drag||picker.open||dialog.open)return;
-    const grip=e.target.closest('.spatial-grip');
-    const surface=e.pointerType==='mouse' && !e.target.closest('button,a,select,input,textarea,canvas,svg,[contenteditable]') && e.target.closest('.spatial-panel');
-    if(!grip && !surface)return;
-    const panel=(grip||surface).closest('.spatial-panel');
-    if(!panel)return;
-    lastInteraction=performance.now();clearHover();cancelFlights();
-    const slot=panel.parentElement,r=slot.getBoundingClientRect();
-    drag={panel,slot,pointer:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,
-      offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,scale:boardScale(),started:false,target:null};
+  function advance(step,user){select(active+step,user)}
+  function resize(){
+    deckWidth=stage.clientWidth;
+    if(deckWidth)pose();
+  }
+  function setWorkspace(mode){
+    document.body.dataset.workspace=mode;
+    $('#workspace-business').setAttribute('aria-pressed',String(isOpen()));
+    $('#workspace-overview').setAttribute('aria-pressed',String(!isOpen()));
+    $('#tour-next').setAttribute('aria-label',isOpen()?'下一个业务模块，暂停巡播':'下一站，暂停巡播');
+    $('#tour-next').title=isOpen()?'下一个业务模块':'下一站';
+    if(previousLayout && previousLayout!==mode){
+      replay.sceneTime=0;replay.beat=0;replay.previousFrame=null;
+      if(!isOpen()){stopTween();phase=active;}
+    }
+    previousLayout=mode;
+    resize();resizeBoard();
+  }
+  function tourStep(){
+    if(!isOpen())return false;
+    if(gesture){replay.sceneTime=0;return true;}
+    replay.sceneTime=0;replay.beat=0;
+    if(replay.playing && ++autoSteps>=count){autoSteps=0;resetReplay();render();}
+    advance(1,false);
+    showRecord({type:'业务切换',message:units[active].cn+' · '+units[active].en+'　'+model.m.cn});
+    return true;
+  }
+  stage.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+    skipClickUntil=0;stopTween();
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,startPhase:phase,startIndex:active,startTime:performance.now(),sliding:false,dx:0};
   });
-  document.addEventListener('pointermove',e=>{
-    if(drag && e.pointerId===drag.pointer){
-      drag.x=e.clientX;drag.y=e.clientY;
-      if(!drag.started){
-        if(Math.hypot(drag.x-drag.startX,drag.y-drag.startY)<6)return;
-        drag.started=true;hold(true);cue.hidden=false;cue.textContent='移动「'+labels.get(drag.panel.dataset.panel)+'」';
-        document.documentElement.setPointerCapture(e.pointerId);
-        drag.panel.classList.add('is-dragged');drag.slot.classList.add('is-lifted');
-        document.body.classList.add('panel-dragging');scrollingFrame=requestAnimationFrame(edgeScroll);
-      }
-      e.preventDefault();updateDrag();return;
+  stage.addEventListener('pointermove',e=>{
+    if(!gesture||e.pointerId!==gesture.id)return;
+    const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
+    if(!gesture.sliding){
+      if(Math.abs(dx)<7&&Math.abs(dy)<7)return;
+      if(Math.abs(dy)>Math.abs(dx)*1.15){gesture=null;settle(active);return;}
+      stopReplay();autoSteps=0;gesture.sliding=true;stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');
     }
-    if(!finePointer.matches||reduced.matches||picker.open||dialog.open)return;
-    const panel=e.target.closest('.spatial-panel');
-    if(panel!==hoverPanel)clearHover();
-    if(!panel || panel.classList.contains('map-block') || animations.has(panel.dataset.panel))return;
-    hoverPanel=panel;
-    const r=panel.parentElement.getBoundingClientRect();
-    panel.style.setProperty('--lean-x',(1-2*(e.clientY-r.top)/r.height)*1.7+'deg');
-    panel.style.setProperty('--lean-y',(2*(e.clientX-r.left)/r.width-1)*2.4+'deg');
+    e.preventDefault();gesture.dx=dx;
+    const width=stage.getBoundingClientRect().width;
+    const stride=Math.max(115,width*(width<570?.59:.35));
+    phase=gesture.startPhase-Math.max(-1.12,Math.min(1.12,dx/stride));pose();
   },{passive:false});
-  document.addEventListener('pointerup',e=>{if(drag?.pointer===e.pointerId){if(drag.started){drag.x=e.clientX;drag.y=e.clientY;updateDrag()}endDrag(true)}});
-  document.addEventListener('pointercancel',e=>{if(drag?.pointer===e.pointerId)endDrag(false)});
-  document.addEventListener('lostpointercapture',e=>{if(drag?.started&&drag.pointer===e.pointerId&&e.target===document.documentElement)endDrag(false)});
-  document.addEventListener('click',e=>{
-    if(e.detail!==0 && performance.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}
-  },true);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drag){e.preventDefault();endDrag(false)}});
-  window.addEventListener('blur',()=>{endDrag(false);clearHover()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)endDrag(false)});
-  document.documentElement.addEventListener('pointerleave',clearHover);
-  window.addEventListener('resize',()=>{endDrag(false);clearHover()});
-  reduced.addEventListener('change',e=>{if(e.matches){automatic=false;cancelFlights();clearHover()}});
-  const pairs=[[3,5],[6,8],[1,2],[4,5],[7,9],[0,1]];
-  window.addEventListener('family-health:tour-step',()=>{
-    if(!automatic||!replay.playing||drag||picker.open||dialog.open||document.hidden||reduced.matches||performance.now()-lastInteraction<2000)return;
-    const pair=pairs[flyStep++%pairs.length];
-    const targets=pair.map(i=>slots[i].firstElementChild);
-    if(targets.some(p=>p.contains(document.activeElement)||p===hoverPanel))return;
-    swap(targets[0].dataset.panel,targets[1].dataset.panel,false);
+  function finish(e,cancel){
+    const g=gesture;
+    if(!g||(e&&e.pointerId!==g.id))return;
+    gesture=null;stage.classList.remove('dragging');
+    if(stage.hasPointerCapture(g.id))stage.releasePointerCapture(g.id);
+    if(!g.sliding){settle(active);return;}
+    skipClickUntil=performance.now()+280;
+    const length=Math.abs(g.dx),elapsed=Math.max(12,performance.now()-g.startTime);
+    const threshold=Math.min(76,stage.getBoundingClientRect().width*.14);
+    const commit=!cancel&&(length>threshold||(length>22&&length/elapsed>.32));
+    select(commit?g.startIndex-Math.sign(g.dx):g.startIndex);
+  }
+  stage.addEventListener('pointerup',e=>finish(e,false));
+  stage.addEventListener('pointercancel',e=>finish(e,true));
+  stage.addEventListener('lostpointercapture',e=>{if(e.target===stage&&gesture?.sliding)finish(e,true)});
+  stage.addEventListener('pointerleave',()=>{if(gesture&&!gesture.sliding){gesture=null;settle(active)}});
+  window.addEventListener('blur',()=>finish(null,true));
+  stage.addEventListener('click',e=>{
+    if(performance.now()<skipClickUntil||e.target.closest('button'))return;
+    const face=e.target.closest('.unit-face');
+    if(face&&face.dataset.unit!==units[active].id)select(units.findIndex(u=>u.id===face.dataset.unit),true);
   });
+  stage.addEventListener('keydown',e=>{
+    const command={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:count-1};
+    if(Object.hasOwn(command,e.key)){e.preventDefault();select(command[e.key],true);stage.focus({preventScroll:true})}
+  });
+  stage.addEventListener('wheel',e=>{
+    const dx=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
+    if(!dx||(!e.shiftKey&&Math.abs(dx)<Math.abs(e.deltaY)))return;
+    e.preventDefault();const now=performance.now();
+    if(now-wheelTime>160)wheelSum=0;
+    wheelTime=now;
+    if(wheelSum===Infinity)return;
+    wheelSum+=dx*(e.deltaMode===1?16:e.deltaMode===2?deckWidth:1);
+    if(Math.abs(wheelSum)>36){advance(Math.sign(wheelSum),true);wheelSum=Infinity}
+  },{passive:false});
+  $('#deck-prev').addEventListener('click',()=>advance(-1,true));
+  $('#deck-next').addEventListener('click',()=>advance(1,true));
+  $('#workspace-business').addEventListener('click',()=>setWorkspace('business'));
+  $('#workspace-overview').addEventListener('click',()=>setWorkspace('overview'));
+  $('#business-nav').addEventListener('click',e=>{
+    const button=e.target.closest('[data-jump-unit]');
+    if(button){setWorkspace('business');select(units.findIndex(u=>u.id===button.dataset.jumpUnit),true);stage.focus({preventScroll:true})}
+  });
+  new ResizeObserver(resize).observe(stage);
+  syncSelection();
+  return {updateData,setWorkspace,tourStep,activeId:()=>units[active].id};
 })();
 
+render();unitDeck.setWorkspace('business');setView(true);paintScene();syncControls();scheduleFrame();window.addEventListener('resize',resizeBoard);
 </script>
 </body></html>
